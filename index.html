@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JF Barbería · Turnero en Vivo | Piñeyro, Zona Sur</title>
+  <meta name="description" content="Reservá tu turno en vivo en JF Barbería (Piñeyro). Conectado 24/7 con WhatsApp, Instagram y Facebook." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+</head>
+<body>
+  <!-- Ambient Granate & Gold Glows -->
+  <div class="bg-glow bg-glow-granate" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-gold" aria-hidden="true"></div>
+
+  <!-- Live Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-logo-wrap">
+          <img src="assets/logo-jf.jpg" alt="Logo JF Barbería" class="brand-logo" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>JF BARBERÍA</h1>
+            <span class="granate-star-pill" title="Orgullo Zona Sur · Estilo Granate">★ ZONA SUR</span>
+          </div>
+          <p class="brand-sub">Piñeyro · Turnero Inteligente en Vivo</p>
+        </div>
+      </div>
+
+      <nav class="view-tabs" aria-label="Vistas del turnero">
+        <button class="tab-btn active" data-view="booking">
+          <svg class="tab-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+          <span>Turnos</span>
+        </button>
+        <button class="tab-btn" data-view="board">
+          <svg class="tab-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Pantalla Salón</span>
+        </button>
+        <button class="tab-btn" data-view="admin">
+          <svg class="tab-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Panel Jonás</span>
+        </button>
+      </nav>
+
+      <div class="live-status-wrap">
+        <div id="live-pill" class="live-pill">
+          <span class="pulse-dot"></span>
+          <span id="live-pill-text">EN VIVO · BOT WA / IG / FB</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- ==================== VIEW 1: CLIENT BOOKING ==================== -->
+    <section id="view-booking" class="view-section active">
+      <!-- Hero / Shop Info Banner with Subtle Lanús Granate Touch -->
+      <div class="hero-card">
+        <div class="hero-granate-stripe" aria-hidden="true"></div>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="lanus-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z"/>
+              </svg>
+              <span>EL CORTE DEL GRANATE · SALA VIP PIÑEYRO</span>
+            </div>
+            <h2>Reservá tu corte de 1 hora en tiempo real</h2>
+            <p class="hero-desc">
+              Agenda sincronizada al instante con nuestro bot de <strong>WhatsApp, Instagram y Facebook</strong>. Elegí tu barbero, el día y asegurá tu lugar sin esperas.
+            </p>
+          </div>
+          <div class="hero-quick-sim">
+            <button id="btn-quick-sim" class="btn-granate-outline" title="Probar cómo entra un turno automático desde el bot">
+              <span>⚡</span> Simular turno del Bot
+            </button>
+            <span class="quick-sim-hint">Demo en vivo omnicanal</span>
+          </div>
+        </div>
+
+        <div class="shop-meta-grid">
+          <a href="https://maps.app.goo.gl/zaqGxcVHUXmYye596" target="_blank" rel="noopener" class="meta-chip">
+            <span class="meta-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <strong>Av. Cabildo y Pje. Jorge Chaves</strong>
+              <span>Piñeyro, Provincia de Buenos Aires · Ver mapa</span>
+            </div>
+          </a>
+          <div class="meta-chip">
+            <span class="meta-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <strong>Martes a Sábado · 10:00 a 19:00 hs</strong>
+              <span>Domingos y Lunes cerrado · 1 hs por corte</span>
+            </div>
+          </div>
+          <a href="https://wa.me/5491136356494" target="_blank" rel="noopener" class="meta-chip">
+            <span class="meta-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <div>
+              <strong>011 3635-6494</strong>
+              <span>WhatsApp directo con Bot 24/7</span>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/jf.barberia_/" target="_blank" rel="noopener" class="meta-chip">
+            <span class="meta-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </span>
+            <div>
+              <strong>@jf.barberia_</strong>
+              <span>Instagram oficial · DMs conectados</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- STEP 1: BARBERS (CIRCULAR LOGO AVATARS) -->
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <span class="step-tag">PASO 1</span>
+            <h3>Elegí tu Barbero</h3>
+          </div>
+          <span class="section-sub" id="barber-count-label">1 titular activo · 3 sillones listos para incorporar</span>
+        </div>
+
+        <div id="barbers-grid" class="barbers-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- STEP 2: DATE SELECTOR -->
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <span class="step-tag">PASO 2</span>
+            <h3>Elegí el Día</h3>
+          </div>
+          <span class="section-sub" id="selected-date-label">Cargando fecha...</span>
+        </div>
+
+        <div id="date-strip" class="date-strip">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- STEP 3: HOURLY SLOTS (10:00 - 19:00) -->
+      <div class="panel-section">
+        <div class="section-header">
+          <div>
+            <span class="step-tag">PASO 3</span>
+            <h3>Horarios disponibles <span id="active-barber-heading" class="gold-accent">con Bruce</span></h3>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><i class="dot dot-free"></i> Disponible</span>
+            <span class="legend-item"><i class="dot dot-wa"></i> WhatsApp</span>
+            <span class="legend-item"><i class="dot dot-ig"></i> Instagram</span>
+            <span class="legend-item"><i class="dot dot-fb"></i> Facebook</span>
+            <span class="legend-item"><i class="dot dot-web"></i> Web</span>
+          </div>
+        </div>
+
+        <div id="slots-grid" class="slots-grid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SALON TV / LIVE BOARD ==================== -->
+    <section id="view-board" class="view-section">
+      <div class="board-header">
+        <div class="board-title-group">
+          <div class="lanus-badge">
+            <span>★ MONITOR EN VIVO DEL SALÓN · 4 SILLONES</span>
+          </div>
+          <h2>Agenda del Día · <span id="board-date-title" class="gold-accent"></span></h2>
+        </div>
+        <div class="board-controls">
+          <div class="live-clock" id="live-clock">--:--:--</div>
+          <button id="btn-board-sim" class="btn-granate">⚡ Simular Turno Bot</button>
+        </div>
+      </div>
+
+      <div id="board-columns" class="board-columns">
+        <!-- 4 barber columns rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ADMIN PANEL (JONÁS) ==================== -->
+    <section id="view-admin" class="view-section">
+      <div class="admin-grid">
+        <!-- Omnichannel Bot Simulator -->
+        <div class="admin-card highlight-granate">
+          <div class="admin-card-head">
+            <h3>🤖 Simulador de Bot Omnicanal (Demo para Jonás)</h3>
+            <span class="badge-live">CrocScale AI</span>
+          </div>
+          <p class="admin-desc">
+            Probá cómo un cliente reserva por <strong>WhatsApp, Instagram o Facebook</strong> y el turno impacta al instante en la página y en la pantalla del salón.
+          </p>
+          <div class="sim-buttons">
+            <button class="btn-channel btn-wa" data-sim-channel="whatsapp">
+              <span>💬</span> Simular turno WhatsApp
+            </button>
+            <button class="btn-channel btn-ig" data-sim-channel="instagram">
+              <span>📸</span> Simular turno Instagram
+            </button>
+            <button class="btn-channel btn-fb" data-sim-channel="facebook">
+              <span>📘</span> Simular turno Facebook
+            </button>
+          </div>
+          <div class="sim-footer-actions">
+            <button id="btn-reset-demo" class="btn-ghost-sm">↻ Reiniciar turnos de demo</button>
+          </div>
+        </div>
+
+        <!-- Barbers Manager (Bruce + 3 new) -->
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h3>✂ Equipo de Barberos (4 Sillones)</h3>
+            <span class="badge-gold">Editable en vivo</span>
+          </div>
+          <p class="admin-desc">
+            Cargá el nombre y la foto de los 3 barberos nuevos a medida que se sumen al local. Los cambios se reflejan al instante en los avatares circulares.
+          </p>
+          <div id="admin-barbers-list" class="admin-barbers-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Today's Appointments Manager -->
+        <div class="admin-card admin-card-full">
+          <div class="admin-card-head">
+            <h3>📋 Turnos Agendados (<span id="admin-selected-date"></span>)</h3>
+            <div class="admin-filter-row">
+              <select id="admin-barber-filter" class="input-dark">
+                <option value="all">Todos los barberos</option>
+              </select>
+            </div>
+          </div>
+          <div id="admin-bookings-table" class="admin-bookings-table">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Supabase + n8n Production Connector -->
+        <div class="admin-card admin-card-full">
+          <div class="admin-card-head">
+            <h3>🔌 Conexión Producción (Supabase Realtime + n8n CrocScale)</h3>
+            <span id="connection-mode-badge" class="badge-demo">Modo Demo Local</span>
+          </div>
+          <p class="admin-desc">
+            Conectá las credenciales de Supabase para sincronizar en tiempo real con el bot de WhatsApp, Instagram y Facebook en n8n. Si queda vacío, funciona en modo Demo Local.
+          </p>
+          <form id="config-form" class="config-form">
+            <div class="form-field">
+              <label for="cfg-supabase-url">Supabase Project URL</label>
+              <input type="url" id="cfg-supabase-url" class="input-dark" placeholder="https://xxxx.supabase.co" />
+            </div>
+            <div class="form-field">
+              <label for="cfg-supabase-key">Supabase Anon Key</label>
+              <input type="password" id="cfg-supabase-key" class="input-dark" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+            </div>
+            <div class="form-field">
+              <label for="cfg-n8n-webhook">Webhook n8n (Notificación Bot WA/IG/FB)</label>
+              <input type="url" id="cfg-n8n-webhook" class="input-dark" placeholder="https://n8n.crocscale.com/webhook/jf-turnero" />
+            </div>
+            <div class="config-actions">
+              <button type="submit" class="btn-gold">Guardar y Conectar</button>
+              <button type="button" id="btn-clear-config" class="btn-ghost-sm">Volver a Modo Demo</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" aria-label="Cerrar">✕</button>
+
+      <!-- Form State -->
+      <div id="modal-form-view">
+        <div class="modal-barber-header">
+          <img id="modal-barber-img" src="" alt="" class="modal-barber-avatar" />
+          <div>
+            <span class="step-tag">RESERVA DE 1 HORA</span>
+            <h3 id="modal-title">Turno con Bruce</h3>
+            <p id="modal-slot-summary" class="modal-summary"></p>
+          </div>
+        </div>
+
+        <form id="booking-form" class="booking-form">
+          <div class="form-field">
+            <label for="booking-service">Servicio (Duración: 1 hora)</label>
+            <select id="booking-service" class="input-dark" required>
+              <option value="Corte Clásico / Fade">Corte Clásico / Fade (1 hs)</option>
+              <option value="Corte + Barba Completo">Corte + Barba Completo (1 hs)</option>
+              <option value="Perfilado y Ritual de Barba">Perfilado y Ritual de Barba (1 hs)</option>
+              <option value="Servicio VIP Granate">Servicio VIP Granate · Corte + Barba + Lavado (1 hs)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="booking-name">Tu Nombre y Apellido</label>
+            <input type="text" id="booking-name" class="input-dark" placeholder="Ej: Lautaro Acosta" required maxlength="60" />
+          </div>
+
+          <div class="form-field">
+            <label for="booking-phone">Tu WhatsApp (para recordatorio automático)</label>
+            <input type="tel" id="booking-phone" class="input-dark" placeholder="Ej: 11 5555-1234" required maxlength="30" />
+          </div>
+
+          <div class="form-field">
+            <label for="booking-notes">Comentario opcional (ej: tipo de fade, navaja)</label>
+            <input type="text" id="booking-notes" class="input-dark" placeholder="Opcional..." maxlength="100" />
+          </div>
+
+          <button type="submit" class="btn-gold btn-full">Confirmar Turno en Vivo</button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="modal-success-view" hidden>
+        <div class="success-icon">✓</div>
+        <h3>¡Turno Confirmado!</h3>
+        <p id="success-details" class="success-details"></p>
+        <div class="success-actions">
+          <a id="btn-wa-confirm" href="#" target="_blank" rel="noopener" class="btn-channel btn-wa btn-full">
+            <span>💬</span> Enviar comprobante por WhatsApp
+          </a>
+          <button id="btn-success-done" class="btn-ghost-sm btn-full">Volver al turnero</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>JF Barbería</strong> · Av. Cabildo & Pje. Jorge Chaves, Piñeyro · Martes a Sábado 10:00 a 19:00 hs (Dom y Lun cerrado)
+      </div>
+      <div class="footer-right">
+        Turnero Omnicanal (WhatsApp · Instagram · Facebook) impulsado por
+        <a href="https://crocscale.com" target="_blank" rel="noopener">CrocScale IA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
